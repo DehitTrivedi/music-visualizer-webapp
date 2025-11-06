@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Visualizer - Immersive Music Experience</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🎵 Audio Visualizer</h1>
+            <p class="subtitle">Immersive Music Experience</p>
+        </header>
+
+        <!-- Canvas -->
+        <div class="canvas-container">
+            <canvas id="visualizer"></canvas>
+            <div class="audio-info" id="audioInfo">
+                <span id="statusText">Choose an audio source to begin</span>
+            </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <!-- Audio Source Controls -->
+            <div class="control-group">
+                <h3 class="control-title">Audio Source</h3>
+                <div class="button-group">
+                    <label for="audioFile" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        Upload File
+                    </label>
+                    <input type="file" id="audioFile" accept="audio/*" hidden>
+                    <button id="micBtn" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                        Use Microphone
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="6" width="12" height="12"></rect>
+                        </svg>
+                        Stop
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visualizer Style -->
+            <div class="control-group">
+                <h3 class="control-title">Visualizer Style</h3>
+                <div class="button-group">
+                    <button class="btn btn-style active" data-style="bars">Frequency Bars</button>
+                    <button class="btn btn-style" data-style="circular">Circular Pulse</button>
+                    <button class="btn btn-style" data-style="wave">Waveform</button>
+                    <button class="btn btn-style" data-style="spectrum">Spectrum Radial</button>
+                    <button class="btn btn-style" data-style="particles">Particle Field</button>
+                </div>
+            </div>
+
+            <!-- Color Theme -->
+            <div class="control-group">
+                <h3 class="control-title">Color Theme</h3>
+                <div class="button-group">
+                    <button class="btn btn-theme active" data-theme="neon">
+                        <span class="theme-preview" style="background: linear-gradient(135deg, #00ff88, #00ccff, #ff00ff);"></span>
+                        Neon Pulse
+                    </button>
+                    <button class="btn btn-theme" data-theme="pastel">
+                        <span class="theme-preview" style="background: linear-gradient(135deg, #ffb3ba, #bae1ff, #ffffba);"></span>
+                        Pastel Dream
+                    </button>
+                    <button class="btn btn-theme" data-theme="sunset">
+                        <span class="theme-preview" style="background: linear-gradient(135deg, #ff6b6b, #ffa500, #ff1493);"></span>
+                        Sunset Vibes
+                    </button>
+                    <button class="btn btn-theme" data-theme="ocean">
+                        <span class="theme-preview" style="background: linear-gradient(135deg, #0066cc, #00cccc, #00ffcc);"></span>
+                        Ocean Waves
+                    </button>
+                    <button class="btn btn-theme" data-theme="fire">
+                        <span class="theme-preview" style="background: linear-gradient(135deg, #ff4500, #ffd700, #ff6347);"></span>
+                        Fire Glow
+                    </button>
+                    <button class="btn btn-theme" data-theme="galaxy">
+                        <span class="theme-preview" style="background: linear-gradient(135deg, #4b0082, #8b00ff, #ff1493);"></span>
+                        Galaxy Night
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sensitivity Control -->
+            <div class="control-group">
+                <h3 class="control-title">Sensitivity</h3>
+                <div class="slider-container">
+                    <input type="range" id="sensitivity" min="0.5" max="3" step="0.1" value="1.5" class="slider">
+                    <span id="sensitivityValue" class="slider-value">1.5x</span>
+                </div>
+            </div>
+
+            <!-- Smoothing Control -->
+            <div class="control-group">
+                <h3 class="control-title">Smoothing</h3>
+                <div class="slider-container">
+                    <input type="range" id="smoothing" min="0" max="0.95" step="0.05" value="0.8" class="slider">
+                    <span id="smoothingValue" class="slider-value">0.8</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with Web Audio API • HTML5 Canvas • Pure JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
